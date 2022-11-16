@@ -82,7 +82,7 @@ We recommend that you copy the values, we will need them later.
 
 1. Click on the **Deploy to Azure** button below.
    
-   [![Deploy to Azure](Images/deploybutton.png)](https://github.com/luishdemetrio/MyApprovalsHub/blob/master/Deployment/azuredeploy.json)
+   [![Deploy to Azure](Images/deploybutton.png)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fluishdemetrio%2FMyApprovalsHub%2Fmaster%2FDeployment%2Fazuredeploy.json)
 
 2. When prompted, log in to your Azure subscription.
 
