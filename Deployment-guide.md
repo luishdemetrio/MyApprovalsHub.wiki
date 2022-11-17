@@ -156,3 +156,14 @@ We recommend that you copy the values, we will need them later.
 
 ![](Images/appservice%20save%20appsettings.png)
 
+At the end, you must have the following settings:
+
+![](Images/appsettings.png)
+
+6. To validate your deployment, navigate to the **Overview** section and click on the App Service URL:
+
+![](Images/appservice%20url.png)
+
+Follows the expected result:
+
+![](Images/expected%20result.png)
