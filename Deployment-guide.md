@@ -6,7 +6,6 @@
         - [Add Permissions to your app](#4-add-permissions-to-your-app)
         - [Create the Teams app packages](#5-create-the-teams-app-packages)
         - [Install the apps in Microsoft Teams](#6-install-the-apps-in-microsoft-teams)
-    - [Troubleshooting](#troubleshooting)
 - - -
 
 # Prerequisites
@@ -133,6 +132,15 @@ We recommend that you copy the values, we will need them later.
 
 10. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It may take **up to one hour** for the deployment to finish.
 
+In case you get an error for the Microsoft.Web/sites/sourcecontrols step, it is probably due the build project timeout:
+
+![](Images/deployment%20failed.png)
+
+In this case, navigate to your resource group, on the side rail in the **Deployment** section, click on **Deployment Center** item. Click on the **"Logs"** tab to check the build result. In case it failed, click on **Sync** to rebuild.
+
+![](Images/rebuild.png)
+
+Once successfully build, proceed to the next steps.
 
 ## 3. Set-up Authentication
 
