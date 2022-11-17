@@ -86,19 +86,13 @@ We recommend that you copy the values, we will need them later.
 
 2. When prompted, log in to your Azure subscription.
 
-3. Azure will create a "Custom deployment" based on the Company Communicator ARM template and ask you to fill in the template parameters.
+3. Azure will create a "Custom deployment" based on the Approvals Hub ARM template and ask you to fill in the template parameters.
 
     > **Note:** Please ensure that you don't use underscore (_) or space in any of the field values otherwise the deployment may fail.
 
 4. Select a subscription and a resource group.
    * We recommend creating a new resource group.
-   * The resource group location MUST be in a datacenter that supports all the following:
-     * Storage Accounts
-     * Application Insights
-     * App Service
-
-    For an up-to-date list of datacenters that support the above, click [here](https://azure.microsoft.com/en-us/global-infrastructure/services/?products=storage,app-service,monitor,service-bus,functions)
-
+   
 5. Enter a **Base Resource Name**, which the template uses to generate names for the other resources.
    * The `[Base Resource Name]` must be available. For example, if you select `approvalshub` as the base name, the name `approvalshub` must be available (not taken); otherwise, the deployment will fail with a Conflict error.
    * Please make sure to limit the base resource name with maximum of 18 characters.
@@ -109,10 +103,16 @@ We recommend that you copy the values, we will need them later.
     ii. **App Client Secret**: The client secret of the Microsoft Teams Approvals Hub tab app. (from Step 1)
     iii. **Agent Client ID**: The application (client) ID of the Microsoft Teams Agent bot app. (from Step 1)
     iv. **Agent Client Secret**: The client secret of the Microsoft Teams Agent bot app. (from Step 1)
+    v. **Service Now Base URL**: The URL of the Service Now instance, e.g., https://dev52638.service-now.com/.
+    vi. **Service Now Username**: The username of the Service Now instance, e.g., admin.
+    vii. **Service Now Password**: The password of the Service Now user.
+    viii. **Service Now Client ID**:The client ID of the Service Now app, e.g., 0957207b89261110bc164aab6e288e80.
+    ix. **Service Now Client Secret**: The client secret of the Service Now app.
+    x. **Service Now Use Mock Service**: Inform True in case you want to mock the Service Now REST API data.
     
-    9. **User App ExternalId [Optional]**: Default value is `148a66bb-e83d-425a-927d-09f4299a9274`. This **MUST** be the same `id` that is in the Teams app manifest for the user app.
+    9. **User App ExternalId [Optional]**: Default value is `fb65077d-ee8e-4755-a0fa-e646e0109484`. This **MUST** be the same `id` that is in the Teams app manifest for the user app.
     
-        > **Note:** Make sure to keep the same values for an upgrade. Please change the role name GUIDs in case of another Company Communicator Deployment in same subscription.
+        > **Note:** Make sure to keep the same values for an upgrade.
 
 7. Agree to the Azure terms and conditions by clicking on the check box "I agree to the terms and conditions stated above" located at the bottom of the page.
 
