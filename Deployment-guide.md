@@ -121,32 +121,43 @@ We recommend that you copy the values, we will need them later.
     
     x. **Service Now Use Mock Service**: Inform True in case you want to mock the Service Now REST API data.
     
-    9. **User App ExternalId [Optional]**: Default value is `fb65077d-ee8e-4755-a0fa-e646e0109484`. This **MUST** be the same `id` that is in the Teams app manifest for the user app.
+    xi. **Approvals Hub Bot Notification Url**: The URL for the Approvals Hub Agent bot.
+    
+7. **User App ExternalId [Optional]**: Default value is `fb65077d-ee8e-4755-a0fa-e646e0109484`. This **MUST** be the same `id` that is in the Teams app manifest for the user app.
     
         > **Note:** Make sure to keep the same values for an upgrade.
 
-7. Agree to the Azure terms and conditions by clicking on the check box "I agree to the terms and conditions stated above" located at the bottom of the page.
+8. Agree to the Azure terms and conditions by clicking on the check box "I agree to the terms and conditions stated above" located at the bottom of the page.
 
-8. Click on "Purchase" to start the deployment.
+9. Click on "Purchase" to start the deployment.
 
-9. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It may take **up to an hour** for the deployment to finish.
-
-    > If the deployment fails, see [this section](https://github.com/OfficeDev/microsoft-teams-company-communicator-app/wiki/Troubleshooting#1-code-deployment-failure) of the Troubleshooting guide.
-
-1. Once the deployment is successfully completed, go to the deployment's "Outputs" tab, and note down the following values. We will need them later.
-    * **appClientId:** This is the Microsoft Application ID for the Approvals Hub app. For the following steps, it will be referred to as `%appClientId%`.
-    * **agentBotId:** This is the Microsoft Application ID for the Approvals Hub Agent bot app. For the following steps, it will be referred to as `%agentBotId%`.
-    * **appDomain:** This is the base domain for the Company Communicator app. For the following steps, it will be referred to as `%appDomain%`.
-
+10. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It may take **up to half hour** for the deployment to finish.
 
 
 ## 3. Set-up Authentication
 
-1. Note that you have the `%authorBotId%`, `%userBotId%` and `%appDomain%` values from the previous step (Step 2).
+1. Navigate to the resource group with your deployment and open the Managed Identity:
 
-    > If do not have these values, refer [this section](https://github.com/OfficeDev/microsoft-teams-company-communicator-app/wiki/Troubleshooting#2-forgetting-the-botId-or-appDomain) of the Troubleshooting guide for steps to get these values.
+![](Images/managed%20identity.png)
 
-1. Go to **App Registrations** page [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps) and open the Microsoft Graph Azure AD app you created (in Step 1) from the application list.
+2. Copy the Client ID, we will need it later.
+
+![](Images/managed%20identity%20clientid.png)
+
+3. Open the App Service:
+
+![](Images/open%20appservice.png)
+
+4. On the side rail in the **Settings** section, navigate to the **Configuration** section. In the Application settings section, click on **"+ New application setting"**. Add the value **IDENTITY_ID** in the name, and paste the client ID for the managed identity that you copied in the step 2. Click "OK".
+
+![](Images/managed%20identity%20appsettings.png)
+
+5. Click on save.
+
+![](Images/appservice%20save%20appsettings.png)
+
+
+6. Go to **App Registrations** page [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps) and open the Microsoft Graph Azure AD app you created (in Step 1) from the application list.
 
     > NOTE: This step is to set-up authentication for Microsoft Graph Azure AD app.
 
