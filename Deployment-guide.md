@@ -99,15 +99,26 @@ We recommend that you copy the values, we will need them later.
    * Remember the base resource name that you selected. We will need it later.
 
 6. Update the following fields in the template:
+
     i. **App Client ID**: The application (client) ID of the Microsoft Teams Approvals Hub tab application. (from Step 1)
+    
     ii. **App Client Secret**: The client secret of the Microsoft Teams Approvals Hub tab app. (from Step 1)
+    
     iii. **Agent Client ID**: The application (client) ID of the Microsoft Teams Agent bot app. (from Step 1)
+    
     iv. **Agent Client Secret**: The client secret of the Microsoft Teams Agent bot app. (from Step 1)
-    v. **Service Now Base URL**: The URL of the Service Now instance, e.g., https://dev52638.service-now.com/.
+    
+    v. **Service Now Base URL**: The URL of the Service Now instance, e.g.,
+    https://dev52638.service-now.com/.
     vi. **Service Now Username**: The username of the Service Now instance, e.g., admin.
+    
     vii. **Service Now Password**: The password of the Service Now user.
-    viii. **Service Now Client ID**:The client ID of the Service Now app, e.g., 0957207b89261110bc164aab6e288e80.
+    
+    viii. **Service Now Client ID**:The client ID of the Service Now app, e.g.,
+    0957207b89261110bc164aab6e288e80.
+    
     ix. **Service Now Client Secret**: The client secret of the Service Now app.
+    
     x. **Service Now Use Mock Service**: Inform True in case you want to mock the Service Now REST API data.
     
     9. **User App ExternalId [Optional]**: Default value is `fb65077d-ee8e-4755-a0fa-e646e0109484`. This **MUST** be the same `id` that is in the Teams app manifest for the user app.
