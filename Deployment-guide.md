@@ -131,7 +131,7 @@ We recommend that you copy the values, we will need them later.
 
 9. Click on "Purchase" to start the deployment.
 
-10. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It may take **up to half hour** for the deployment to finish.
+10. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It may take **up to one hour** for the deployment to finish.
 
 
 ## 3. Set-up Authentication
