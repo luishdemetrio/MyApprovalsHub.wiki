@@ -187,63 +187,63 @@ Follows the expected result:
 
 2. Under **Manage**, click on **Authentication** to bring up authentication settings.
 
-    i. Click on **Add a platform** and then on **Web**:
+i. Click on **Add a platform** and then on **Web**:
+
+    ![](Images/add%20platform%20for%20redirect%20web.png)
+
+ii. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html` for the URL e.g. `https://opapp01webapp.azurewebsites.net/auth-end.html`.
+
+iii. Click **Configure** to commit your changes.
+
+![](Images/configure%20auth.png)
     
-        ![](Images/add%20platform%20for%20redirect%20web.png)
+iv. Click again on **Add a platform** and then on **Single-page application**:
+
+![](Images/add%20singlepage%20app.png)
+
+v. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html?clientId=%appClientId%` for the URL e.g. `https://opapp01webapp.azurewebsites.net/auth-end.html?clientId=d9446edc-6c52-4c38-968c-443a2c12535e.
+
+![](Images/configure%20single%20app.png)
+
+vi. Click **Configure** to commit your changes.
+
+vii. Click on Add URI to add the `https://%appDomain%/blank-auth-end.html` for the URL e.g. `https://opapp01webapp.azurewebsites.net/blank-auth-end.html`.
     
-    ii. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html` for the URL e.g. `https://opapp01webapp.azurewebsites.net/auth-end.html`.
+![](Images/save%20auth.png)
     
-    iii. Click **Configure** to commit your changes.
-    
-    ![](Images/configure%20auth.png)
-    
-    iv. Click again on **Add a platform** and then on **Single-page application**:
-    
-    ![](Images/add%20singlepage%20app.png)
-    
-    v. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html?clientId=%appClientId%` for the URL e.g. `https://opapp01webapp.azurewebsites.net/auth-end.html?clientId=d9446edc-6c52-4c38-968c-443a2c12535e.
-    
-    ![](Images/configure%20single%20app.png)
-    
-    vi. Click **Configure** to commit your changes.
-    
-    vii. Click on Add URI to add the `https://%appDomain%/blank-auth-end.html` for the URL e.g. `https://opapp01webapp.azurewebsites.net/blank-auth-end.html`.
-    
-   ![](Images/save%20auth.png)
-    
-    viii. Click **Save** to commit your changes.
+viii. Click **Save** to commit your changes.
     
 3. Back under Manage, click on **Expose an API**.
     
-    i. Click on the Set link next to Application ID URI:
+i. Click on the Set link next to Application ID URI:
         
-        ![](Images/expose%20api%20set.png)
+![](Images/expose%20api%20set.png)
         
-    ii. Change the value to **api://%appDomain%/appclientid** e.g. **api://opapp01webapp.azurewebsites.net/7b9416fc-1ad8-4f1a-a132-86672112d78f**.
+ii. Change the value to **api://%appDomain%/appclientid** e.g. **api://opapp01webapp.azurewebsites.net/7b9416fc-1ad8-4f1a-a132-86672112d78f**.
+      
+  ![](Images/expose%20api%20set%20save.png)
         
-        ![](Images/expose%20api%20set%20save.png)
-        
-    iii. Click Save to commit your changes.
+iii. Click Save to commit your changes.
     
-    iv. Click on Add a scope, under Scopes defined by this API. In the flyout that appears, enter the following values:
+iv. Click on Add a scope, under Scopes defined by this API. In the flyout that appears, enter the following values:
     
-        * **Scope name:** access_as_user
-        * **Who can consent?:** Admins and users
-        * **Admin and user consent display name:** Teams can access app’s web APIs
-        * **Admin and user consent description:** Allows Teams to call the app’s web APIs as the current user.
-        * **User consent display name:** Teams can access app’s web APIs and make requests on your behalf
-        * **User consent description:** Enable Teams to call this app’s web APIs with the same rights that you have
+    * **Scope name:** access_as_user
+    * **Who can consent?:** Admins and users
+    * **Admin and user consent display name:** Teams can access app’s web APIs
+    * **Admin and user consent description:** Allows Teams to call the app’s web APIs as the current user.
+    * **User consent display name:** Teams can access app’s web APIs and make requests on your behalf
+    * **User consent description:** Enable Teams to call this app’s web APIs with the same rights that you have
 
-    v. Click **Add scope** to commit your changes.
+v. Click **Add scope** to commit your changes.
         
-        ![](Images/add%20scope.png)
+![](Images/add%20scope.png)
         
-    vi. Click **Add a client application**, under **Authorized client applications**. In the flyout that appears, enter the following values:
-        * **Client ID**: `5e3ce6c0-2b1f-4285-8d4b-75ee78787346`
-        * **Authorized scopes**: Select the scope that ends with `access_as_user`. (There should only be 1 scope in this list.)
-        * Click **Add application** to commit your changes.    
+vi. Click **Add a client application**, under **Authorized client applications**. In the flyout that appears, enter the following values:
+    * **Client ID**: `5e3ce6c0-2b1f-4285-8d4b-75ee78787346`
+    * **Authorized scopes**: Select the scope that ends with `access_as_user`. (There should only be 1 scope in this list.)
+    * Click **Add application** to commit your changes.    
         
-     ![](Images/expose%20api%20add%20clientid.png)
+ ![](Images/expose%20api%20add%20clientid.png)
      
 ## 5. Add Permissions to your app
 
@@ -255,17 +255,17 @@ Continuing from the Approvals Hub app registration page where we ended Step 4.
 
 3. Under "Commonly used Microsoft APIs", select **Microsoft Graph**:
 
-    ![](Images/add%20api%20permissions.png)
+![](Images/add%20api%20permissions.png)
     
-    * Select **Delegated permissions** and check the following permissions:
+* Select **Delegated permissions** and check the following permissions:
+
+   - **Directory.Read.All**
+   - **User.Read.All**
+   - **User.ReadBasic.All**
     
-       - **Directory.Read.All**
-       - **User.Read.All**
-       - **User.ReadBasic.All**
+* Click on **Add Permissions** to commit your changes.
     
-    * Click on **Add Permissions** to commit your changes.
-    
-        ![](Images/delegated%20permissions.png)    
+    ![](Images/delegated%20permissions.png)    
 
     
 4. If you are logged in as the Global Administrator, click on the **Grant admin consent for %tenant-name%** button to grant admin consent, else inform your Admin to do the same through the portal.
