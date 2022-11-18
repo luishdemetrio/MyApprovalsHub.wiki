@@ -227,12 +227,12 @@ iii. Click Save to commit your changes.
     
 iv. Click on Add a scope, under Scopes defined by this API. In the flyout that appears, enter the following values:
     
-    * **Scope name:** access_as_user
-    * **Who can consent?:** Admins and users
-    * **Admin and user consent display name:** Teams can access app’s web APIs
-    * **Admin and user consent description:** Allows Teams to call the app’s web APIs as the current user.
-    * **User consent display name:** Teams can access app’s web APIs and make requests on your behalf
-    * **User consent description:** Enable Teams to call this app’s web APIs with the same rights that you have
+* **Scope name:** access_as_user
+* **Who can consent?:** Admins and users
+* **Admin and user consent display name:** Teams can access app’s web APIs
+* **Admin and user consent description:** Allows Teams to call the app’s web APIs as the current user.
+* **User consent display name:** Teams can access app’s web APIs and make requests on your behalf
+* **User consent description:** Enable Teams to call this app’s web APIs with the same rights that you have
 
 v. Click **Add scope** to commit your changes.
         
