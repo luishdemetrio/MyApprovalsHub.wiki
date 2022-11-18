@@ -1,11 +1,13 @@
 - Deployment Guide
     - [Prerequisites](#prerequisites) 
     - [Steps](#Deployment-Steps)
-        - [Deploy to Azure subscription](#1-deploy-to-your-azure-subscription)
-        - [Set-up Authentication](#3-set-up-authentication)
-        - [Add Permissions to your app](#4-add-permissions-to-your-app)
-        - [Create the Teams app packages](#5-create-the-teams-app-packages)
-        - [Install the apps in Microsoft Teams](#6-install-the-apps-in-microsoft-teams)
+        - [Register Azure AD application](#1-register-azure-ad-application)
+        - [Deploy to Azure subscription](#2-deploy-to-your-azure-subscription)
+        - [Set-up Identity](#3-set-up-identity)
+        - [Set-up Authentication](#4-set-up-authentication)
+        - [Add Permissions to your app](#5-add-permissions-to-your-app)
+        - [Create the Teams app packages](#6-create-the-teams-app-packages)
+        - [Install the apps in Microsoft Teams](#7-install-the-apps-in-microsoft-teams)
 - - -
 
 # Prerequisites
@@ -15,9 +17,10 @@ To begin, you will need:
     * App Service
     * App Service Plan
     * Managed Identity
+    * Bot Service
     
 * An role to assign roles in Azure RBAC. To check if you have permission to do this, 
-    * Goto the subscription page in Azure portal. Then, goto Access Control(IAM) and click on `View my access` button.
+    * Goto the subscription page in Azure portal. Then, go to Access Control(IAM) and click on `View my access` button.
     * Click on your `role` and in search permissions text box, search for `Microsoft.Authorization/roleAssignments/Write`.
     * If your current role does not have the permission, then you can grant yourself the built in role `User Access Administrator` or create a custom role.
     * Please follow this [link](https://docs.microsoft.com/en-us/azure/role-based-access-control/custom-roles#steps-to-create-a-custom-role) to create a custom role. Use this action `Microsoft.Authorization/roleAssignments/Write` in the custom role to assign roles in Azure RBAC.
@@ -126,25 +129,27 @@ We recommend that you copy the values, we will need them later.
     
         > **Note:** Make sure to keep the same values for an upgrade.
 
-8. Agree to the Azure terms and conditions by clicking on the check box "I agree to the terms and conditions stated above" located at the bottom of the page.
+8. Click on **Review + create** button to start the validation process.
 
-9. Click on "Purchase" to start the deployment.
+![](Images/review%20create.png)
 
-10. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It may take **up to one hour** for the deployment to finish.
+9. Make sure that the validation passed. Click on Create to agree with the Azure terms and conditions and to start the deployment.
 
-In case you get an error for the Microsoft.Web/sites/sourcecontrols step, it is probably due the build project timeout:
+![](Images/create%20deployment.png)
 
-![](Images/deployment%20failed.png)
+10. Wait for the deployment to finish.
 
-In this case, navigate to your resource group, on the side rail in the **Deployment** section, click on **Deployment Center** item. Click on the **"Logs"** tab to check the build result. In case it failed, click on **Sync** to rebuild.
+![](Images/deployment%20in%20progress.png)
 
-![](Images/rebuild.png)
+You can also check the progress of the deployment from the "Notifications" pane of the Azure Portal. It may take **up to half hour** for the deployment to finish.
 
-Once successfully build, proceed to the next steps.
+![](Images/deployment%20completed.png)
 
-## 3. Set-up Authentication
+11. Make sure that the deployment is successfully completed, and click on **Go to resource group**.
 
-1. Navigate to the resource group with your deployment and open the Managed Identity:
+## 3. Set-up Identity
+
+1. Navigate to the resource group with your deployment and open the Managed Identity. As it is suppose to be two of them, click on the one without the agent suffix:
 
 ![](Images/managed%20identity.png)
 
@@ -152,7 +157,7 @@ Once successfully build, proceed to the next steps.
 
 ![](Images/managed%20identity%20clientid.png)
 
-3. Open the App Service:
+3. Open the App Service with the suffix webapp:
 
 ![](Images/open%20appservice.png)
 
@@ -175,3 +180,234 @@ At the end, you must have the following settings:
 Follows the expected result:
 
 ![](Images/expected%20result.png)
+
+## 4. Set-up Authentication
+
+1. Go to **App Registrations** page [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps) and open the Approvals Azure AD app you created (in Step 1) from the application list.
+
+2. Under **Manage**, click on **Authentication** to bring up authentication settings.
+
+    i. Click on **Add a platform** and then on **Web**:
+    
+        ![](Images/add%20platform%20for%20redirect%20web.png)
+    
+    ii. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html` for the URL e.g. `https://opapp01webapp.azurewebsites.net/auth-end.html`.
+    
+    iii. Click **Configure** to commit your changes.
+    
+    ![](Images/configure%20auth.png)
+    
+    iv. Click again on **Add a platform** and then on **Single-page application**:
+    
+    ![](Images/add%20singlepage%20app.png)
+    
+    v. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html?clientId=%appClientId%` for the URL e.g. `https://opapp01webapp.azurewebsites.net/auth-end.html?clientId=d9446edc-6c52-4c38-968c-443a2c12535e.
+    
+    ![](Images/configure%20single%20app.png)
+    
+    vi. Click **Configure** to commit your changes.
+    
+    vii. Click on Add URI to add the `https://%appDomain%/blank-auth-end.html` for the URL e.g. `https://opapp01webapp.azurewebsites.net/blank-auth-end.html`.
+    
+   ![](Images/save%20auth.png)
+    
+    viii. Click **Save** to commit your changes.
+    
+3. Back under Manage, click on **Expose an API**.
+    
+    i. Click on the Set link next to Application ID URI:
+        
+        ![](Images/expose%20api%20set.png)
+        
+    ii. Change the value to **api://%appDomain%/appclientid** e.g. **api://opapp01webapp.azurewebsites.net/7b9416fc-1ad8-4f1a-a132-86672112d78f**.
+        
+        ![](Images/expose%20api%20set%20save.png)
+        
+    iii. Click Save to commit your changes.
+    
+    iv. Click on Add a scope, under Scopes defined by this API. In the flyout that appears, enter the following values:
+    
+        * **Scope name:** access_as_user
+        * **Who can consent?:** Admins and users
+        * **Admin and user consent display name:** Teams can access app’s web APIs
+        * **Admin and user consent description:** Allows Teams to call the app’s web APIs as the current user.
+        * **User consent display name:** Teams can access app’s web APIs and make requests on your behalf
+        * **User consent description:** Enable Teams to call this app’s web APIs with the same rights that you have
+
+    v. Click **Add scope** to commit your changes.
+        
+        ![](Images/add%20scope.png)
+        
+    vi. Click **Add a client application**, under **Authorized client applications**. In the flyout that appears, enter the following values:
+        * **Client ID**: `5e3ce6c0-2b1f-4285-8d4b-75ee78787346`
+        * **Authorized scopes**: Select the scope that ends with `access_as_user`. (There should only be 1 scope in this list.)
+        * Click **Add application** to commit your changes.    
+        
+     ![](Images/expose%20api%20add%20clientid.png)
+     
+## 5. Add Permissions to your app
+
+Continuing from the Approvals Hub app registration page where we ended Step 4.
+
+1. Select **API Permissions** blade from the left hand side.
+
+2. Click on **Add a permission** button to add permission to your app.
+
+3. Under "Commonly used Microsoft APIs", select **Microsoft Graph**:
+
+    ![](Images/add%20api%20permissions.png)
+    
+    * Select **Delegated permissions** and check the following permissions:
+    
+       - **Directory.Read.All**
+       - **User.Read.All**
+       - **User.ReadBasic.All**
+    
+    * Click on **Add Permissions** to commit your changes.
+    
+        ![](Images/delegated%20permissions.png)    
+
+    
+4. If you are logged in as the Global Administrator, click on the **Grant admin consent for %tenant-name%** button to grant admin consent, else inform your Admin to do the same through the portal.
+
+Alternatively you may follow the steps below:
+   
+   - Prepare link - https://login.microsoftonline.com/common/adminconsent?client_id=%appId%. Replace the `%appId%` with the `Application (client) ID` of Microsoft Graph Azure AD app (from above).
+   - Global Administrator can grant consent using the link above.        
+  
+   ![](Images/grant%20admin.png)    
+
+## 6. Create the Teams app packages
+
+Approvals Hub app comes with 2 applications – **Tab application** and **Agent Notification**. The Tab application is intended for employees with the access to approve or reject tickets in the organization, and the Agent notification application is intended for employees who want to receive the messages about the approval status.
+
+Make sure you have cloned the app repository locally.
+
+## 6. Create the Teams Tab package
+
+1. Copy the `MyApprovalsHub\Templates\appPackage\manifest.template.json` and the images from the resources folder to another folder and open it in a text editor.
+
+![](Images/manifest%20folder.png)
+
+2. Change the placeholder fields in the manifest to values appropriate for your organization.
+    * `developer.name` ([What's this?](https://docs.microsoft.com/en-us/microsoftteams/platform/resources/schema/manifest-schema#developer))
+    * `developer.websiteUrl`
+    * `developer.privacyUrl`
+    * `developer.termsOfUseUrl`
+
+3. Remove the folder name from the icons path, since the images are in the root now.
+
+```json
+"icons": {
+        "color": "color.png",
+        "outline": "outline.png"
+    },
+```
+
+4. Change the `{{state.fx-resource-frontend-hosting.endpoint}}{{state.fx-resource-frontend-hosting.indexPath}}` placeholder in the **configurationUrl** setting to be the `%appDomain%` value e.g. "`https://opapp01webapp.azurewebsites.net/configtab`".
+
+5. Change the `{{state.fx-resource-frontend-hosting.endpoint}}{{state.fx-resource-frontend-hosting.indexPath}}` placeholder in the **contentUrl** setting to be the `%appDomain%` value e.g. "`https://opapp01webapp.azurewebsites.net/tab`".
+
+6. Change the `{{state.fx-resource-frontend-hosting.endpoint}}{{state.fx-resource-frontend-hosting.indexPath}}` placeholder in the **websiteUrl** setting to be the `%appDomain%` value e.g. "`https://opapp01webapp.azurewebsites.net/tab`".
+
+7. Add the validDomains setting to be the `%appDomain%` value e.g. "`https://opapp01webapp.azurewebsites.net`".
+
+8. Change the `{{state.fx-resource-aad-app-for-teams.clientId}}` placeholder in the resource setting of webApplicationInfo section to be the `%appClientId%` value - this is your Approvals Hub AD application's ID created in the first step, e.g. **d9446edc-6c52-4c38-968c-443a2c12535e**.
+
+9. Change the `{{state.fx-resource-aad-app-for-teams.applicationIdUris}}` placeholder in the resource setting of webApplicationInfo section to be the `api://%appdomain%/%appClientId%` value, e.g. **api://opapp01webapp.azurewebsites.net/d9446edc-6c52-4c38-968c-443a2c12535e**.
+
+10. Save the `manifest.json`.
+
+Follows my sample:
+
+```json
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.13/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.13",
+    "version": "1.0.0",
+    "id": "fb65077d-ee8e-4755-a0fa-e646e0109484",
+    "packageName": "com.microsoft.teams.approvals.tabapp",
+    "developer": {
+        "name": "Luis Demetrio",
+        "websiteUrl": "https://github.com/luishdemetrio/MyApprovalsHub",
+        "privacyUrl": "https://github.com/luishdemetrio/MyApprovalsHub",
+        "termsOfUseUrl": "https://github.com/luishdemetrio/MyApprovalsHub"
+    },
+    "icons": {
+        "color": "color.png",
+        "outline": "outline.png"
+    },
+    "name": {
+        "short": "Approvals Hub",
+        "full": "Developed to aggregate approvals from the identified outsides systems"
+    },
+    "description": {
+        "short": "Approvals Hub",
+        "full": "Developed to aggregate approvals from the identified outsides systems"
+    },
+    "accentColor": "#FFFFFF",
+    "bots": [],
+    "composeExtensions": [],
+    "configurableTabs": [
+        {
+            "configurationUrl": "https://opapp01webapp.azurewebsites.net/config",
+            "canUpdateConfiguration": true,
+            "scopes": [
+                "team",
+                "groupchat"
+            ]
+        }
+    ],
+    "staticTabs": [
+        {
+            "entityId": "index",
+            "name": "Personal Tab",
+            "contentUrl": "https://opapp01webapp.azurewebsites.net/tab",
+            "websiteUrl": "https://opapp01webapp.azurewebsites.net/tab",
+            "scopes": [
+                "personal"
+            ]
+        }
+    ],
+    "permissions": [
+        "identity",
+        "messageTeamMembers"
+    ],
+    "validDomains": [
+        "https://opapp01webapp.azurewebsites.net"
+    ],
+    "webApplicationInfo": {
+        "id": "d9446edc-6c52-4c38-968c-443a2c12535e",
+        "resource": "api://opapp01webapp.azurewebsites.net/d9446edc-6c52-4c38-968c-443a2c12535e"
+    }
+}
+```
+
+
+10. Create a ZIP package with the `manifest.json`,`color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
+    * Name this package `approvalshubapp.zip`, so you know that this is the app for the Approval Hub tab.
+    * Make sure that the 3 files are the _top level_ of the ZIP package, with no nested folders. 
+    
+    ![](Images/zipfile.png)
+    
+11. Open Microsoft Teams, click on Apps, manage your Apps and Upload an App.
+
+![](Images/add%20custom%20app.png)
+
+For more information, please check this post [https://learn.microsoft.com/en-us/microsoftteams/upload-custom-apps](https://learn.microsoft.com/microsoftteams/upload-custom-apps)
+
+12. Click on the **Upload a custom app** item from the flyout that will appear:
+
+![](Images/upload%20a%20custom%20app.png)
+
+13. Select the ZIP package that you have created in the previous step:
+
+![](Images/add%20zip%20package.png)
+
+14. Click on Add:
+
+![](Images/add%20app%20to%20teams.png)
+    
+15. You should have the following UI:
+
+![](Images/app%20running.png)
