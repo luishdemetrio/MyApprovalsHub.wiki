@@ -283,7 +283,7 @@ Approvals Hub app comes with 2 applications – **Tab application** and **Agent 
 
 Make sure you have cloned the app repository locally.
 
-## 6. Create the Teams Tab package
+## Create the Teams Tab package
 
 1. Copy the `MyApprovalsHub\Templates\appPackage\manifest.template.json` and the images from the resources folder to another folder and open it in a text editor.
 
@@ -388,26 +388,28 @@ Follows my sample:
     * Name this package `approvalshubapp.zip`, so you know that this is the app for the Approval Hub tab.
     * Make sure that the 3 files are the _top level_ of the ZIP package, with no nested folders. 
     
-    ![](Images/zipfile.png)
+![](Images/zipfile.png)
+
+## 7. Install the apps in Microsoft Teams
     
-11. Open Microsoft Teams, click on Apps, manage your Apps and Upload an App.
+1. Open Microsoft Teams, click on Apps, manage your Apps and Upload an App.
 
 ![](Images/add%20custom%20app.png)
 
 For more information, please check this post [https://learn.microsoft.com/en-us/microsoftteams/upload-custom-apps](https://learn.microsoft.com/microsoftteams/upload-custom-apps)
 
-12. Click on the **Upload a custom app** item from the flyout that will appear:
+2. Click on the **Upload a custom app** item from the flyout that will appear:
 
 ![](Images/upload%20a%20custom%20app.png)
 
-13. Select the ZIP package that you have created in the previous step:
+3. Select the ZIP package that you have created in the previous step:
 
 ![](Images/add%20zip%20package.png)
 
-14. Click on Add:
+4. Click on Add:
 
 ![](Images/add%20app%20to%20teams.png)
     
-15. You should have the following UI:
+5. You should have the following UI:
 
 ![](Images/app%20running.png)
