@@ -239,9 +239,15 @@ v. Click **Add scope** to commit your changes.
 ![](Images/add%20scope.png)
         
 vi. Click **Add a client application**, under **Authorized client applications**. In the flyout that appears, enter the following values:
-    * **Client ID**: `5e3ce6c0-2b1f-4285-8d4b-75ee78787346`
-    * **Authorized scopes**: Select the scope that ends with `access_as_user`. (There should only be 1 scope in this list.)
-    * Click **Add application** to commit your changes.    
+
+* **Client ID**: `5e3ce6c0-2b1f-4285-8d4b-75ee78787346`
+* **Authorized scopes**: Select the scope that ends with `access_as_user`. (There should only be 1 scope in this list.)
+* Click **Add application** to commit your changes.
+
+* **Client ID**: `1fec8e78-bce4-4aaf-ab1b-5451cc387264`
+* **Authorized scopes**: Select the scope that ends with `access_as_user`. (There should only be 1 scope in this list.)
+* Click **Add application** to commit your changes.
+
         
  ![](Images/expose%20api%20add%20clientid.png)
      
@@ -285,17 +291,22 @@ Make sure you have cloned the app repository locally.
 
 ## Create the Teams Tab package
 
-1. Copy the `MyApprovalsHub\Templates\appPackage\manifest.template.json` and the images from the resources folder to another folder and open it in a text editor.
+1. Copy the `MyApprovalsHub\Templates\appPackage\manifest.template.json` and the images from the resources folder to another folder.
 
 ![](Images/manifest%20folder.png)
 
-2. Change the placeholder fields in the manifest to values appropriate for your organization.
+2. Rename the manifest.template.json file to manifest.json.
+
+3. Open the manifest.json file and change the placeholder `{{state.fx-resource-appstudio.teamsAppId}}` with the value of teamsAppId that exists on **\MyApprovalsHub\MyApprovalsHub\.fx\states\state.dev.json**, e.g.,**fb65077d-ee8e-4755-a0fa-e646e0109484**.
+
+
+4. Change the placeholder fields in the manifest to values appropriate for your organization.
     * `developer.name` ([What's this?](https://docs.microsoft.com/en-us/microsoftteams/platform/resources/schema/manifest-schema#developer))
     * `developer.websiteUrl`
     * `developer.privacyUrl`
     * `developer.termsOfUseUrl`
 
-3. Remove the folder name from the icons path, since the images are in the root now.
+5. Remove the folder name from the icons path, since the images are in the root now.
 
 ```json
 "icons": {
@@ -303,20 +314,32 @@ Make sure you have cloned the app repository locally.
         "outline": "outline.png"
     },
 ```
+6. Provide a description of your preference for the name and description sessions.
 
-4. Change the `{{state.fx-resource-frontend-hosting.endpoint}}{{state.fx-resource-frontend-hosting.indexPath}}` placeholder in the **configurationUrl** setting to be the `%appDomain%` value e.g. "`https://opapp01webapp.azurewebsites.net/configtab`".
+```json
+    "name": {
+        "short": "Approvals Hub Agent",
+        "full": "Full name for MyApprovalsHub Agent bot"
+    },
+    "description": {
+        "short": "Short description of MyApprovalsHub.Agent",
+        "full": "Full description of MyApprovalsHub Agent bot"
+    },
+```
 
-5. Change the `{{state.fx-resource-frontend-hosting.endpoint}}{{state.fx-resource-frontend-hosting.indexPath}}` placeholder in the **contentUrl** setting to be the `%appDomain%` value e.g. "`https://opapp01webapp.azurewebsites.net/tab`".
+7. Change the `{{state.fx-resource-frontend-hosting.endpoint}}{{state.fx-resource-frontend-hosting.indexPath}}` placeholder in the **configurationUrl** setting to be the `%appDomain%` value e.g. "`https://opapp01webapp.azurewebsites.net/configtab`".
 
-6. Change the `{{state.fx-resource-frontend-hosting.endpoint}}{{state.fx-resource-frontend-hosting.indexPath}}` placeholder in the **websiteUrl** setting to be the `%appDomain%` value e.g. "`https://opapp01webapp.azurewebsites.net/tab`".
+8. Change the `{{state.fx-resource-frontend-hosting.endpoint}}{{state.fx-resource-frontend-hosting.indexPath}}` placeholder in the **contentUrl** setting to be the `%appDomain%` value e.g. "`https://opapp01webapp.azurewebsites.net/tab`".
 
-7. Add the validDomains setting to be the `%appDomain%` value e.g. "`https://opapp01webapp.azurewebsites.net`".
+9. Change the `{{state.fx-resource-frontend-hosting.endpoint}}{{state.fx-resource-frontend-hosting.indexPath}}` placeholder in the **websiteUrl** setting to be the `%appDomain%` value e.g. "`https://opapp01webapp.azurewebsites.net/tab`".
 
-8. Change the `{{state.fx-resource-aad-app-for-teams.clientId}}` placeholder in the resource setting of webApplicationInfo section to be the `%appClientId%` value - this is your Approvals Hub AD application's ID created in the first step, e.g. **d9446edc-6c52-4c38-968c-443a2c12535e**.
+10. Add the validDomains setting to be the `%appDomain%` value e.g. "`https://opapp01webapp.azurewebsites.net`".
 
-9. Change the `{{state.fx-resource-aad-app-for-teams.applicationIdUris}}` placeholder in the resource setting of webApplicationInfo section to be the `api://%appdomain%/%appClientId%` value, e.g. **api://opapp01webapp.azurewebsites.net/d9446edc-6c52-4c38-968c-443a2c12535e**.
+11. Change the `{{state.fx-resource-aad-app-for-teams.clientId}}` placeholder in the resource setting of webApplicationInfo section to be the `%appClientId%` value - this is your Approvals Hub AD application's ID created in the first step, e.g. **d9446edc-6c52-4c38-968c-443a2c12535e**.
 
-10. Save the `manifest.json`.
+12. Change the `{{state.fx-resource-aad-app-for-teams.applicationIdUris}}` placeholder in the resource setting of webApplicationInfo section to be the `api://%appdomain%/%appClientId%` value, e.g. **api://opapp01webapp.azurewebsites.net/d9446edc-6c52-4c38-968c-443a2c12535e**.
+
+13. Save the `manifest.json`.
 
 Follows my sample:
 
@@ -384,13 +407,129 @@ Follows my sample:
 ```
 
 
-10. Create a ZIP package with the `manifest.json`,`color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
+15. Create a ZIP package with the `manifest.json`,`color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
     * Name this package `approvalshubapp.zip`, so you know that this is the app for the Approval Hub tab.
     * Make sure that the 3 files are the _top level_ of the ZIP package, with no nested folders. 
     
 ![](Images/zipfile.png)
 
+
+## Create the Teams Agent package
+
+1. Copy the `MyApprovalsHub.Notification\Templates\appPackage\manifest.template.json` and the images from the resources folder to another folder.
+
+![](Images/agent%20manifest%20folder.png)
+
+2. Rename the manifest.template.json file to manifest.json.
+
+3. Open the manifest.json file and change the placeholder `{{state.fx-resource-appstudio.teamsAppId}}` with the value of teamsAppId that exists on **\MyApprovalsHub\MyApprovalsHub\.fx\states\state.dev.json**, e.g., **c34c9482-7370-40a8-b169-a271a31eb772**.
+
+4. Change the placeholder fields in the manifest to values appropriate for your organization.
+
+    * `developer.name` ([What's this?](https://docs.microsoft.com/en-us/microsoftteams/platform/resources/schema/manifest-schema#developer))
+    * `developer.websiteUrl`
+    * `developer.privacyUrl`
+    * `developer.termsOfUseUrl`
+
+5. Remove the folder name from the icons path, since the images are in the root now.
+
+```json
+"icons": {
+        "color": "color.png",
+        "outline": "outline.png"
+    },
+```
+
+6. Provide a description of your preference for the name and description sessions.
+
+```json
+    "name": {
+        "short": "MyApprovalsHub.Agent",
+        "full": "Full name for MyApprovalsHub Agent bot"
+    },
+    "description": {
+        "short": "Short description of MyApprovalsHub.Agent",
+        "full": "Full description of MyApprovalsHub Agent bot"
+    },
+```
+
+7. Change the `{{state.fx-resource-bot.botId}}` placeholder in the **botId** setting to be the client secret of the Microsoft Teams Agent bot app created on the step 1, e.g. "`f33518c6-bf1d-43da-b4e9-7ef5dd7d702a`".
+
+8. Add the validDomains setting to be the `%appDomain%` value of your bot web application, e.g. "`https://opapp01agentbot.azurewebsites.net`".
+
+9. Change the `{{state.fx-resource-aad-app-for-teams.clientId}}` placeholder in the resource setting of webApplicationInfo section to be the `Agent Client Secret` value - this is your Approvals Hub Agent AD application's ID created in the first step, e.g. **fa7ebe36-9763-48a7-82a7-f669f844556d**.
+
+10. Change the `{{state.fx-resource-aad-app-for-teams.applicationIdUris}}` placeholder in the resource setting of webApplicationInfo section to be the `api://botid-%botId%` setting to be the client secret of the Microsoft Teams Agent bot app (the same one used on the item 5), e.g. **api://botid-f33518c6-bf1d-43da-b4e9-7ef5dd7d702a**.
+
+11. Save the `manifest.json`.
+
+Follows my sample:
+
+```json
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.13/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.13",
+    "version": "1.0.0",
+    "id": "{{state.fx-resource-appstudio.teamsAppId}}",
+    "packageName": "com.microsoft.teams.extension",
+    "developer": {
+        "name": "Luis Demetrio",
+        "websiteUrl": "https://github.com/luishdemetrio/MyApprovalsHub",
+        "privacyUrl": "https://github.com/luishdemetrio/MyApprovalsHub",
+        "termsOfUseUrl": "https://github.com/luishdemetrio/MyApprovalsHub"
+    },
+    "icons": {
+        "color": "color.png",
+        "outline": "outline.png"
+    },
+    "name": {
+        "short": "Approvals Hub",
+        "full": "Developed to aggregate approvals from the identified outsides systems"
+    },
+    "description": {
+        "short": "Approvals Hub",
+        "full": "Developed to aggregate approvals from the identified outsides systems"
+    },
+    "accentColor": "#FFFFFF",
+    "bots": [
+        {
+            "botId": "f33518c6-bf1d-43da-b4e9-7ef5dd7d702a",
+            "scopes": [
+                "personal",
+                "team",
+                "groupchat"
+            ],
+            "supportsFiles": false,
+            "isNotificationOnly": false
+        }
+    ],
+    "composeExtensions": [],
+    "configurableTabs": [],
+    "staticTabs": [],
+    "permissions": [
+        "identity",
+        "messageTeamMembers"
+    ],
+    "validDomains": [
+        "https://opapp01agentbot.azurewebsites.net"
+    ],
+    "webApplicationInfo": {
+        "id": "fa7ebe36-9763-48a7-82a7-f669f844556d",
+        "resource": "api://botid-f33518c6-bf1d-43da-b4e9-7ef5dd7d702a"
+    }
+}
+```
+
+
+12. Create a ZIP package with the `manifest.json`,`color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
+    * Name this package `approvalshubapp.zip`, so you know that this is the app for the Approval Hub tab.
+    * Make sure that the 3 files are the _top level_ of the ZIP package, with no nested folders. 
+    
+![](Images/agentzipfile.png)
+
 ## 7. Install the apps in Microsoft Teams
+    
+### Install the Approvals Hub Tab app
     
 1. Open Microsoft Teams, click on Apps, manage your Apps and Upload an App.
 
@@ -413,3 +552,28 @@ For more information, please check this post [https://learn.microsoft.com/en-us/
 5. You should have the following UI:
 
 ![](Images/app%20running.png)
+
+
+### Install the Approvals Hub Agent Bot 
+    
+1. Open Microsoft Teams, click on Apps, manage your Apps and Upload an App.
+
+![](Images/add%20custom%20app.png)
+
+For more information, please check this post [https://learn.microsoft.com/en-us/microsoftteams/upload-custom-apps](https://learn.microsoft.com/microsoftteams/upload-custom-apps)
+
+2. Click on the **Upload a custom app** item from the flyout that will appear:
+
+![](Images/upload%20a%20custom%20app.png)
+
+3. Select the ZIP package that you have created in the previous step:
+
+
+![](Images/agentmanifest.png)
+
+4. Click on Add:
+
+![](Images/addagentbot.png)
+
+
+
