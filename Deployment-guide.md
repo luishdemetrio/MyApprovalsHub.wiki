@@ -3,11 +3,10 @@
     - [Steps](#Deployment-Steps)
         - [Register Azure AD application](#1-register-azure-ad-application)
         - [Deploy to Azure subscription](#2-deploy-to-your-azure-subscription)
-        - [Set-up Identity](#3-set-up-identity)
-        - [Set-up Authentication](#4-set-up-authentication)
-        - [Add Permissions to your app](#5-add-permissions-to-your-app)
-        - [Create the Teams app packages](#6-create-the-teams-app-packages)
-        - [Install the apps in Microsoft Teams](#7-install-the-apps-in-microsoft-teams)
+        - [Set-up Authentication](#3-set-up-authentication)
+        - [Add Permissions to your app](#4-add-permissions-to-your-app)
+        - [Create the Teams app packages](#5-create-the-teams-app-packages)
+        - [Install the apps in Microsoft Teams](#6-install-the-apps-in-microsoft-teams)
 - - -
 
 # Prerequisites
@@ -39,7 +38,7 @@ Register three Azure AD application in your tenant's directory: one for the appr
 
 1. Log in to the Azure Portal for your subscription, and go to the App registrations blade.
 
-### Approvals Hub
+### Approvals Hub Tab
 
 2. Click **New registration** to create an Azure AD application.
 
@@ -165,51 +164,18 @@ You can also check the progress of the deployment from the "Notifications" pane 
 
 11. Make sure that the deployment is successfully completed, and click on **Go to resource group**.
 
-## 3. Set-up Identity
 
-### Aprovals Hub Tab App
+## 3. Set-up Authentication
 
-1. Navigate to the resource group with your deployment and open the Managed Identity. As it is suppose to be two of them, click on the one without the agent suffix:
+### Approvals Hub Tab
 
-![](Images/managed%20identity.png)
-
-2. Copy the Client ID, we will need it later.
-
-![](Images/managed%20identity%20clientid.png)
-
-3. Open the App Service with the suffix webapp:
-
-![](Images/open%20appservice.png)
-
-4. On the side rail in the **Settings** section, navigate to the **Configuration** section. In the Application settings section, click on **"+ New application setting"**. Add the value **IDENTITY_ID** in the name, and paste the client ID for the managed identity that you copied in the step 2. Click "OK".
-
-![](Images/managed%20identity%20appsettings.png)
-
-5. Click on save.
-
-![](Images/appservice%20save%20appsettings.png)
-
-At the end, you must have the following settings:
-
-![](Images/appsettings.png)
-
-6. To validate your deployment, navigate to the **Overview** section and click on the App Service URL:
-
-![](Images/appservice%20url.png)
-
-Follows the expected result:
-
-![](Images/expected%20result.png)
-
-## 4. Set-up Authentication
-
-1. Go to **App Registrations** page [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps) and open the Approvals Azure AD app you created (in Step 1) from the application list.
+1. Go to **App Registrations** page [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps) and open the **Approvals Hub Tab**  app you created (in Step 1) from the application list.
 
 2. Under **Manage**, click on **Authentication** to bring up authentication settings.
 
 i. Click on **Add a platform** and then on **Web**:
 
-    ![](Images/add%20platform%20for%20redirect%20web.png)
+![](Images/add%20platform%20for%20redirect%20web.png)
 
 ii. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html` for the URL e.g. `https://opapp01webapp.azurewebsites.net/auth-end.html`.
 
@@ -266,12 +232,76 @@ vi. Click **Add a client application**, under **Authorized client applications**
 
 * **Client ID**: `1fec8e78-bce4-4aaf-ab1b-5451cc387264`
 * **Authorized scopes**: Select the scope that ends with `access_as_user`. (There should only be 1 scope in this list.)
+
 * Click **Add application** to commit your changes.
 
-        
  ![](Images/expose%20api%20add%20clientid.png)
+ 
+ 
+### Approvals Hub M365
+ 
+1. Go to **App Registrations** page [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps) and open the **Approvals Hub Tab**  app you created (in Step 1) from the application list.
+
+2. Under **Manage**, click on **Authentication** to bring up authentication settings.
+
+i. Click on **Add a platform** and then on **Web**:
+
+![](Images/add%20web%20plat%20m36.png)
+
+ii. Add the URL of the **Approvals Hub Agent** App Service  to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html` for the URL e.g. `https://opapp01agent.azurewebsites.net/auth-end.html`.
+
+iii. Click **Configure** to commit your changes.
+
+![](Images/configure%20auth%20agent.png)
+    
+
+3. Back under Manage, click on **Expose an API**.
+    
+i. Click on the Set link next to Application ID URI:
+        
+![](Images/expose%20api%20set%20m365.png)
+        
+ii. Change the value to **api://botid-%botid%** e.g. **api://botid-fa7ebe36-9763-48a7-82a7-f669f844556d**.
+
+  ![](Images/expose%20api%20set%20save%20m365.png)
+
+iii. Click Save to commit your changes.
+
+You can find the bot id on:
+
+![](Images/botid%20agent.png)
+
+iv. Click on Add a scope, under Scopes defined by this API. In the flyout that appears, enter the following values:
+    
+* **Scope name:** access_as_user
+* **Who can consent?:** Admins and users
+* **Admin and user consent display name:** Teams can access app’s web APIs
+* **Admin and user consent description:** Allows Teams to call the app’s web APIs as the current user.
+* **User consent display name:** Teams can access app’s web APIs and make requests on your behalf
+* **User consent description:** Enable Teams to call this app’s web APIs with the same rights that you have
+
+v. Click **Add scope** to commit your changes.
+        
+![](Images/add%20scope%20m365.png)
+        
+vi. Click **Add a client application**, under **Authorized client applications**. In the flyout that appears, enter the following values:
+
+* **Client ID**: `5e3ce6c0-2b1f-4285-8d4b-75ee78787346`
+* **Authorized scopes**: Select the scope that ends with `access_as_user`. (There should only be 1 scope in this list.)
+* Click **Add application** to commit your changes.
+
+![](Images/expose%20api%20add%20clientid%20%01%20m365.png)
+
+* **Client ID**: `1fec8e78-bce4-4aaf-ab1b-5451cc387264`
+* **Authorized scopes**: Select the scope that ends with `access_as_user`. (There should only be 1 scope in this list.)
+* Click **Add application** to commit your changes.
+
+![](Images/expose%20api%20add%20clientid%2002%20m365.png)
+ 
      
-## 5. Add Permissions to your app
+## 4. Add Permissions to your app
+
+### Approvals Hub Tab
 
 Continuing from the Approvals Hub app registration page where we ended Step 4.
 
@@ -293,17 +323,8 @@ Continuing from the Approvals Hub app registration page where we ended Step 4.
     
     ![](Images/delegated%20permissions.png)    
 
-    
-4. If you are logged in as the Global Administrator, click on the **Grant admin consent for %tenant-name%** button to grant admin consent, else inform your Admin to do the same through the portal.
 
-Alternatively you may follow the steps below:
-   
-   - Prepare link - https://login.microsoftonline.com/common/adminconsent?client_id=%appId%. Replace the `%appId%` with the `Application (client) ID` of Microsoft Graph Azure AD app (from above).
-   - Global Administrator can grant consent using the link above.        
-  
-   ![](Images/grant%20admin.png)    
-
-## 6. Create the Teams app packages
+## 5. Create the Teams app packages
 
 Approvals Hub app comes with 2 applications – **Tab application** and **Agent Notification**. The Tab application is intended for employees with the access to approve or reject tickets in the organization, and the Agent notification application is intended for employees who want to receive the messages about the approval status.
 
@@ -477,7 +498,7 @@ Follows my sample:
 
 8. Add the validDomains setting to be the `%appDomain%` value of your bot web application, e.g. "`https://opapp01agent.azurewebsites.net`".
 
-9. Change the `{{state.fx-resource-aad-app-for-teams.clientId}}` placeholder in the resource setting of webApplicationInfo section to be the `Agent Client Secret` value - this is your Approvals Hub Agent AD application's ID created in the first step, e.g. **fa7ebe36-9763-48a7-82a7-f669f844556d**.
+9. Change the `{{state.fx-resource-aad-app-for-teams.clientId}}` placeholder in the resource setting of webApplicationInfo section to be the `M365 Client Secret` value - this is your Approvals Hub Agent AD application's ID created in the first step, e.g. **dee04302-5457-4446-af86-d1d9a19d3ecd**.
 
 10. Change the `{{state.fx-resource-aad-app-for-teams.applicationIdUris}}` placeholder in the resource setting of webApplicationInfo section to be the `api://botid-%botId%` setting to be the client secret of the Microsoft Teams Agent bot app (the same one used on the item 5), e.g. **api://botid-fa7ebe36-9763-48a7-82a7-f669f844556d**.
 
@@ -547,7 +568,7 @@ Follows my sample:
     
 ![](Images/agentzipfile.png)
 
-## 7. Install the apps in Microsoft Teams
+## 6. Install the apps in Microsoft Teams
     
 ### Install the Approvals Hub Tab app
     
