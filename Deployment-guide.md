@@ -35,9 +35,11 @@ To begin, you will need:
 
 ## 1. Register Azure AD application
 
-Register three Azure AD application in your tenant's directory: one for the approvals hub and another for the notification bot app.
+Register three Azure AD application in your tenant's directory: one for the approvals hub, one for the notification bot app and another for the Microsoft 365.
 
 1. Log in to the Azure Portal for your subscription, and go to the App registrations blade.
+
+### Approvals Hub
 
 2. Click **New registration** to create an Azure AD application.
 
@@ -63,6 +65,8 @@ Register three Azure AD application in your tenant's directory: one for the appr
 
 ![](Images/secret%20value.png)
 
+### Approvals Hub Agent
+
 7. Go back to **"App registrations"**, then repeat steps **2-5** to create another Azure AD application for the notification bot.
 
 * **Name:** Name of your Teams App - if you are following the template for a default deployment, we recommend "Approvals Hub Agent".
@@ -71,12 +75,26 @@ Register three Azure AD application in your tenant's directory: one for the appr
 
 * Leave the "Redirect URI" field blank for now.
 
-At this point you should have the following 4 values:
+
+### Approvals Hub M365
+
+8. Go back to **"App registrations"**, then repeat steps **2-5** to create another Azure AD application for the notification bot.
+
+* **Name:** Name of your Teams App - if you are following the template for a default deployment, we recommend "Approvals Hub M365".
+
+* **Supported account types:** Select "Accounts in any organizational directory".
+
+* Leave the "Redirect URI" field blank for now.
+
+
+At this point you should have the following 6 values:
 
 i. Application (client) ID for the Approvals Hub app.
 ii. Client secret for the approvals app.
 iii. Application (client) Id for the Approvals Hub agent.
 iv. Client secret for the Approvals Hub agent.
+v. Application (client) Id for the Approvals Hub M365.
+vi. Client secret for the Approvals Hub M365.
 
 We recommend that you copy the values, we will need them later.
 
@@ -117,7 +135,7 @@ We recommend that you copy the values, we will need them later.
     vii. **Service Now Password**: The password of the Service Now user.
     
     viii. **Service Now Client ID**:The client ID of the Service Now app, e.g.,
-    0957207b89261110bc164aab6e288e80.
+    "0957207b89261110bc164aab6e288e80".
     
     ix. **Service Now Client Secret**: The client secret of the Service Now app.
     
@@ -148,6 +166,8 @@ You can also check the progress of the deployment from the "Notifications" pane 
 11. Make sure that the deployment is successfully completed, and click on **Go to resource group**.
 
 ## 3. Set-up Identity
+
+### Aprovals Hub Tab App
 
 1. Navigate to the resource group with your deployment and open the Managed Identity. As it is suppose to be two of them, click on the one without the agent suffix:
 
@@ -453,13 +473,13 @@ Follows my sample:
     },
 ```
 
-7. Change the `{{state.fx-resource-bot.botId}}` placeholder in the **botId** setting to be the client secret of the Microsoft Teams Agent bot app created on the step 1, e.g. "`f33518c6-bf1d-43da-b4e9-7ef5dd7d702a`".
+7. Change the `{{state.fx-resource-bot.botId}}` placeholder in the **botId** setting to be the client secret of the Microsoft Teams Agent bot app created on the step 1, e.g. "`fa7ebe36-9763-48a7-82a7-f669f844556d`".
 
-8. Add the validDomains setting to be the `%appDomain%` value of your bot web application, e.g. "`https://opapp01agentbot.azurewebsites.net`".
+8. Add the validDomains setting to be the `%appDomain%` value of your bot web application, e.g. "`https://opapp01agent.azurewebsites.net`".
 
 9. Change the `{{state.fx-resource-aad-app-for-teams.clientId}}` placeholder in the resource setting of webApplicationInfo section to be the `Agent Client Secret` value - this is your Approvals Hub Agent AD application's ID created in the first step, e.g. **fa7ebe36-9763-48a7-82a7-f669f844556d**.
 
-10. Change the `{{state.fx-resource-aad-app-for-teams.applicationIdUris}}` placeholder in the resource setting of webApplicationInfo section to be the `api://botid-%botId%` setting to be the client secret of the Microsoft Teams Agent bot app (the same one used on the item 5), e.g. **api://botid-f33518c6-bf1d-43da-b4e9-7ef5dd7d702a**.
+10. Change the `{{state.fx-resource-aad-app-for-teams.applicationIdUris}}` placeholder in the resource setting of webApplicationInfo section to be the `api://botid-%botId%` setting to be the client secret of the Microsoft Teams Agent bot app (the same one used on the item 5), e.g. **api://botid-fa7ebe36-9763-48a7-82a7-f669f844556d**.
 
 11. Save the `manifest.json`.
 
@@ -493,7 +513,7 @@ Follows my sample:
     "accentColor": "#FFFFFF",
     "bots": [
         {
-            "botId": "f33518c6-bf1d-43da-b4e9-7ef5dd7d702a",
+            "botId": "fa7ebe36-9763-48a7-82a7-f669f844556d",
             "scopes": [
                 "personal",
                 "team",
@@ -511,11 +531,11 @@ Follows my sample:
         "messageTeamMembers"
     ],
     "validDomains": [
-        "https://opapp01agentbot.azurewebsites.net"
+        "https://opapp01agent.azurewebsites.net"
     ],
     "webApplicationInfo": {
         "id": "fa7ebe36-9763-48a7-82a7-f669f844556d",
-        "resource": "api://botid-f33518c6-bf1d-43da-b4e9-7ef5dd7d702a"
+        "resource": "api://botid-fa7ebe36-9763-48a7-82a7-f669f844556d"
     }
 }
 ```
