@@ -289,7 +289,7 @@ Approvals Hub app comes with 2 applications – **Tab application** and **Agent 
 
 Make sure you have cloned the app repository locally.
 
-## Create the Teams Tab package
+### Create the Teams Tab package
 
 1. Copy the `MyApprovalsHub\Templates\appPackage\manifest.template.json` and the images from the resources folder to another folder.
 
@@ -414,7 +414,7 @@ Follows my sample:
 ![](Images/zipfile.png)
 
 
-## Create the Teams Agent package
+### Create the Teams Agent package
 
 1. Copy the `MyApprovalsHub.Notification\Templates\appPackage\manifest.template.json` and the images from the resources folder to another folder.
 
