@@ -298,6 +298,15 @@ vi. Click **Add a client application**, under **Authorized client applications**
 
 ![](Images/expose%20api%20add%20clientid%2002%20m365.png)
  
+ vii. Select **Token configuration** blade from the left hand side.
+ 
+ viii. Click on **Add option claim**, select the token type Access, select the idtyp claim and click on Add.
+ 
+ 
+ ![](Images/optional%20claim.png)
+ 
+ 
+ The additional claim idtyp to let the application needs to distinguish between app-only access tokens and access tokens for users.
      
 ## 4. Add Permissions to your app
 
