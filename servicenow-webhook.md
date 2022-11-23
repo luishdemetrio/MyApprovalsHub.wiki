@@ -1,12 +1,7 @@
 - Webhook for the Incidents of Service Now
     - [Prerequisites](#prerequisites) 
-    - [Steps](#Deployment-Steps)
-        - [Register Azure AD application](#1-register-azure-ad-application)
-        - [Deploy to Azure subscription](#2-deploy-to-your-azure-subscription)
-        - [Set-up Authentication](#3-set-up-authentication)
-        - [Add Permissions to your app](#4-add-permissions-to-your-app)
-        - [Create the Teams app packages](#5-create-the-teams-app-packages)
-        - [Install the apps in Microsoft Teams](#6-install-the-apps-in-microsoft-teams)
+    - [Steps](#configuration-Steps)
+        
 - - -
 
 # Prerequisites
