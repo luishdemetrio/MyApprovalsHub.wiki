@@ -19,9 +19,7 @@ To begin, you will need:
     * Managed Identity
     * Bot Service
     
-
-
-> **NOTE:** If you plan to use a custom domain name instead of relying on Azure Front Door, read the instructions [here](Custom-domain-option) first.
+* Service Now environment
 
 ## Service Now Application
 
