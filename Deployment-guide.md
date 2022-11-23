@@ -11,6 +11,7 @@
 
 # Prerequisites
 
+## Azure Subscription
 To begin, you will need: 
 * An Azure subscription where you can create the following kinds of resources:  
     * App Service
@@ -28,6 +29,38 @@ To begin, you will need:
 
 > **NOTE:** If you plan to use a custom domain name instead of relying on Azure Front Door, read the instructions [here](Custom-domain-option) first.
 
+## Service Now Application
+
+You need to register a new application on Service Now and get the client_id and client_secret.
+
+Steps:
+
+1. Navigate to **System OAuth** > **Application Registry**.
+
+![](Images/snow-app-reg.png)
+
+2. Click on **New**:
+
+![](Images/snow-new-app.png)
+
+3. Click on **Create an OAuth API endpoint for external clients**.
+
+![](Images/snow-oauth-endpoint.png)
+
+4. Provide a **name** of your preference, **copy the Client ID** (you will need it during the deployment step) and **submit** it. The secret will be generated only after saving it.
+
+![](Images/snow-clientid.png)
+
+5. Click on the app that you registered to check the app details:
+
+![](Images/snow-getsecret.png)
+
+6. Copy the application secret (you will need it later in the deployment step):
+
+![](Images/snow-copy-secret.png)
+
+
+More details at: [Enable OAuth with inbound REST](https://docs.servicenow.com/bundle/tokyo-application-development/page/integrate/inbound-rest/task/t_EnableOAuthWithREST.html)
 - - -
 
 # Deployment Steps
