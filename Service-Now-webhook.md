@@ -8,7 +8,7 @@
 
 To begin, you will need: 
 
-* Have the Approvals Hub working  
+* Have the Approvals Hub working. You can find the instructions on [Approvals Hub deployment guide](https://github.com/luishdemetrio/MyApprovalsHub/wiki/Deployment-guide).   
 * Service Now Environment
 
 - - -
@@ -93,4 +93,9 @@ Business Rules are server-side logic that execute when database records are quer
 
 ![](Images/snow-br-script.png)
 
-For more details, please read the post [Creating Webhooks in ServiceNow](https://www.transposit.com/devops-blog/itsm/creating-webhooks-in-servicenow/).
+
+Follows the card that is displayed on Teams:
+
+![](Images/snow-br-card.png)
+
+For more details about how the script works, please read the post [Creating Webhooks in ServiceNow](https://www.transposit.com/devops-blog/itsm/creating-webhooks-in-servicenow/).

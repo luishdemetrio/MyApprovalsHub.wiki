@@ -8,11 +8,16 @@
         - [Install the apps in Microsoft Teams](#6-install-the-apps-in-microsoft-teams)
 - - -
 
-# Approvals Hub Teams App
+# Approvals Hub Usage Guide
 
-# 1. Custom Tab Application for Teams
+# 1. Approvals Hub Tab
 
 The application summarizes the number of pending approvals and shows the list with the approvals. It is possible to search by requestor, sort the columns, In the list, get more details, and to approve or reject the ticket.
 
 ![](Images/tab01.png)
 
+# 2. Approvals Hub Agent
+
+## Receives notifications from Approvals Hub Tab
+
+## Receives notifications for new incidents created on Service Now
