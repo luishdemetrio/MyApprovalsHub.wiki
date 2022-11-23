@@ -18,8 +18,6 @@ To begin, you will need:
     * App Service Plan
     * Managed Identity
     * Bot Service
-    
-* Service Now environment
 
 ## Service Now Application
 
