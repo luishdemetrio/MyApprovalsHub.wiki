@@ -307,15 +307,15 @@ v. Click **Add scope** to commit your changes.
         
 ![](Images/add%20scope%20m365.png)
         
-vi. Click **Add a client application**, under **Authorized client applications**. In the flyout that appears, enter the following values (please use the same values as below, as they correspond to Microsoft Teams Web Client and Microsoft Teams apps):
+vi. Click **Add a client application**, under **Authorized client applications**. In the flyout that appears, enter the following values (please use the same values as below):
 
-* **Client ID**: `5e3ce6c0-2b1f-4285-8d4b-75ee78787346`
+* **Client ID**: `5e3ce6c0-2b1f-4285-8d4b-75ee78787346` (Teams web application)
 * **Authorized scopes**: Select the scope that ends with `access_as_user`. (There should only be 1 scope in this list.)
 * Click **Add application** to commit your changes.
 
 ![](Images/expose%20api%20add%20clientid%20%01%20m365.png)
 
-* **Client ID**: `1fec8e78-bce4-4aaf-ab1b-5451cc387264`
+* **Client ID**: `1fec8e78-bce4-4aaf-ab1b-5451cc387264` (Teams mobile/desktop application)
 * **Authorized scopes**: Select the scope that ends with `access_as_user`. (There should only be 1 scope in this list.)
 * Click **Add application** to commit your changes.
 
