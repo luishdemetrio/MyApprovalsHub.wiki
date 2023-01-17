@@ -589,7 +589,7 @@ Follows my sample:
         "https://opapp01agent.azurewebsites.net"
     ],
     "webApplicationInfo": {
-        "id": "fa7ebe36-9763-48a7-82a7-f669f844556d",
+        "id": "dee04302-5457-4446-af86-d1d9a19d3ecd",
         "resource": "api://botid-fa7ebe36-9763-48a7-82a7-f669f844556d"
     }
 }
